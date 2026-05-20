@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Valentine Surprise ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#ff4d6d,#ff006e,#8338ec);
+color:white;
+text-align:center;
+overflow-x:hidden;
+}
+
+.page{
+padding:30px;
+}
+
+h1{
+font-size:50px;
+}
+
+input{
+padding:15px;
+border:none;
+border-radius:30px;
+width:240px;
+font-size:18px;
+}
+
+button{
+
+padding:12px 30px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+font-size:18px;
+margin:10px;
+
+}
+
+.days{
+
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+margin-top:40px;
+}
+
+.card{
+
+width:220px;
+padding:20px;
+
+background:rgba(255,255,255,.1);
+
+border-radius:20px;
+
+cursor:pointer;
+
+transition:.5s;
+
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+#giftArea{
+
+margin-top:40px;
+font-size:28px;
+line-height:45px;
+
+}
+
+.gift{
+font-size:120px;
+animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+50%{
+transform:translateY(-20px);
+}
+}
+
+.rose{
+font-size:80px;
+animation:rotate 4s infinite;
+}
+
+@keyframes rotate{
+
+50%{
+transform:rotate(10deg);
+}
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<div class="page">
+
+<h1>
+💌 Valentine Week Surprise
+</h1>
+
+<p>
+
+Enter her name ❤️
+
+</p>
+
+
+<input
+id="name"
+placeholder="Her name">
+
+<button onclick="start()">
+
+Create
+
+</button>
+
+
+
+<div id="main"
+style="display:none;">
+
+<h2 id="welcome"></h2>
+
+
+<div class="days">
+
+
+<div class="card"
+onclick="rose()">
+
+🌹 Rose Day
+
+</div>
+
+
+<div class="card"
+onclick="propose()">
+
+💍 Propose Day
+
+</div>
+
+
+<div class="card"
+onclick="chocolate()">
+
+🍫 Chocolate Day
+
+</div>
+
+
+<div class="card"
+onclick="teddy()">
+
+🧸 Teddy Day
+
+</div>
+
+
+<div class="card"
+onclick="promise()">
+
+🤝 Promise Day
+
+</div>
+
+
+<div class="card"
+onclick="hug()">
+
+🤗 Hug Day
+
+</div>
+
+
+<div class="card"
+onclick="final()">
+
+❤️ Final Gift
+
+</div>
+
+</div>
+
+
+
+<div id="giftArea">
+
+</div>
+
+
+</div>
+
+</div>
+
+
+
+<script>
+
+let person="";
+
+function start(){
+
+person=
+document.getElementById(
+"name").value;
+
+main.style.display="block";
+
+welcome.innerHTML=
+
+"These surprises are for "+
+person+
+" ❤️";
+
+}
+
+
+
+function rose(){
+
+giftArea.innerHTML=`
+
+<h1>🌹 Rose Day</h1>
+
+<div class="rose">
+
+🌹🌹🌹
+<br>
+🌹🌹🌹
+<br>
+🌹🌹🌹
+
+</div>
+
+<p>
+
+Dear ${person},
+
+Flowers eventually fade,
+but some people remain beautiful in memory.
+
+This bouquet is small,
+
+yet the appreciation behind it is genuine.
+
+❤️
+
+</p>
+
+`;
+
+}
+
+
+
+function chocolate(){
+
+giftArea.innerHTML=`
+
+<h1>🍫 Chocolate Day</h1>
+
+<div class="gift">
+
+🍫 🍫 🍫
+
+</div>
+
+<p>
+
+Dear ${person},
+
+Life becomes sweeter
+when kind people exist.
+
+You deserve happiness
+larger than these chocolates.
+
+❤️
+
+</p>
+
+`;
+
+}
+
+
+
+function teddy(){
+
+giftArea.innerHTML=`
+
+<h1>🧸 Teddy Gift</h1>
+
+<div class="gift">
+
+🧸
+
+</div>
+
+<p>
+
+Whenever sadness visits,
+
+I hope comfort finds you quickly.
+
+Sending a virtual teddy hug.
+
+❤️
+
+</p>
+
+`;
+
+}
+
+
+
+function promise(){
+
+giftArea.innerHTML=`
+
+<h1>🤝 Promise</h1>
+
+<p>
+
+I cannot promise perfection.
+
+But honesty,
+respect
+and care—
+
+those I can promise.
+
+❤️
+
+</p>
+
+`;
+
+}
+
+
+
+function hug(){
+
+giftArea.innerHTML=`
+
+<h1>🤗 Hug</h1>
+
+<div class="gift">
+
+🤗
+
+</div>
+
+<p>
+
+A hug silently says:
+
+"You matter."
+
+❤️
+
+</p>
+
+`;
+
+}
+
+
+
+function propose(){
+
+giftArea.innerHTML=`
+
+<h1>
+
+💍 Secret Letter
+
+</h1>
+
+<p>
+
+${person},
+
+I never searched for perfection.
+
+I only hoped to meet someone whose presence feels peaceful.
+
+Would you stay beside me
+through many memories?
+
+❤️
+
+</p>
+
+<button onclick="yes()">
+
+Open Reply
+
+</button>
+
+`;
+
+}
+
+
+
+function yes(){
+
+giftArea.innerHTML+=`
+
+<h2>
+
+💖 You unlocked forever
+
+</h2>
+
+`;
+
+}
+
+
+
+function final(){
+
+giftArea.innerHTML=`
+
+<h1>
+
+❤️ Final Surprise
+
+</h1>
+
+
+<div class="gift">
+
+🎁
+
+</div>
+
+
+<p>
+
+Dear ${person},
+
+Among thousands of people,
+
+few become unforgettable.
+
+Your smile matters.
+
+Your happiness matters.
+
+And maybe more than you know—
+
+your existence became special.
+
+Thank you for existing.
+
+❤️
+
+</p>
+
+`;
+
+}
+
+</script>
+
+</body>
+</html>
